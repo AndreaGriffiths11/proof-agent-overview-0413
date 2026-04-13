@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proof Agent - AI Adversarial Verification System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+        
+        .card h2 {
+            color: #4c51bf;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .icon {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .card li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .card li:before {
+            content: "✓";
+            color: #48bb78;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .verdict-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .verdict-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .verdict {
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .verdict.pass { background: #48bb78; }
+        .verdict.fail { background: #f56565; }
+        .verdict.partial { background: #ed8936; }
+        
+        .key-principle {
+            background: #2d3748;
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .key-principle blockquote {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin: 0;
+        }
+        
+        .code-example {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.5rem; }
+            .container { padding: 20px 15px; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🛡️ Proof Agent</h1>
+            <p class="subtitle">Adversarial Verification System for AI-Generated Work</p>
+        </header>
+
+        <div class="grid">
+            <div class="card">
+                <h2><span class="icon">🎯</span>What It Does</h2>
+                <ul>
+                    <li>Independent verification of AI-generated code</li>
+                    <li>Catches false claims and broken implementations</li>
+                    <li>Security vulnerability detection</li>
+                    <li>Prevents self-verification bias</li>
+                    <li>Evidence-based verification with command output</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">⚡</span>Automatic Triggers</h2>
+                <ul>
+                    <li>Subagent changes 3+ files</li>
+                    <li>Any auth/security-related files modified</li>
+                    <li>Dockerfile or environment changes</li>
+                    <li>User explicitly requests verification</li>
+                    <li>Critical system files updated</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">🔍</span>Verification Checklist</h2>
+                <ul>
+                    <li><strong>Correctness:</strong> Does code do what was requested?</li>
+                    <li><strong>Bugs & Edge Cases:</strong> Unhandled errors, regressions</li>
+                    <li><strong>Security:</strong> Vulnerabilities, exposed secrets</li>
+                    <li><strong>Build:</strong> Compiles/lints cleanly</li>
+                    <li><strong>Facts:</strong> URLs, versions, claims verified</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">🔧</span>Available Scripts</h2>
+                <div class="code-example">bash scripts/verify.sh          # verify last commit
+bash scripts/verify.sh main     # verify since main branch
+bash scripts/fact-check.sh *.md # validate factual claims</div>
+                <p>Auto-extracts git changes, detects sensitive files, and generates verification prompts.</p>
+            </div>
+        </div>
+
+        <div class="verdict-section">
+            <h2 style="text-align: center; margin-bottom: 25px; color: #4c51bf;">
+                <span class="icon">⚖️</span>Verification Verdicts
+            </h2>
+            <div class="verdict-grid">
+                <div class="verdict pass">
+                    <h3>✅ PASS</h3>
+                    <p>All checks passed with evidence. Ready to deploy.</p>
+                </div>
+                <div class="verdict fail">
+                    <h3>❌ FAIL</h3>
+                    <p>Issues found. Auto-retry up to 3 times if fixable.</p>
+                </div>
+                <div class="verdict partial">
+                    <h3>⚠️ PARTIAL</h3>
+                    <p>Some checks passed, others unverifiable. User decides.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h2><span class="icon">🏗️</span>Integration Benefits</h2>
+                <ul>
+                    <li>Reduces production bugs from AI code</li>
+                    <li>Catches security vulnerabilities early</li>
+                    <li>Validates factual claims in documentation</li>
+                    <li>Provides audit trail with evidence</li>
+                    <li>Configurable per-project thresholds</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">⚙️</span>Configuration</h2>
+                <div class="code-example"># proof-agent.yaml
+thresholds:
+  min_files_changed: 3
+  always_verify:
+    - "**/*auth*"
+    - "**/Dockerfile"
+retry:
+  max_attempts: 3</div>
+                <p>Customize verification triggers and retry behavior per project.</p>
+            </div>
+        </div>
+
+        <div class="key-principle">
+            <blockquote>
+                "The worker and verifier must be separate agents.<br>
+                Self-verification is not verification."
+            </blockquote>
+        </div>
+    </div>
+</body>
+</html>
